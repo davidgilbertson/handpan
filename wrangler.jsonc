@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "handpan",
+  "compatibility_date": "2026-09-17",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "dist" },
+  "routes": [{ "pattern": "handpan.dgapps.io", "custom_domain": true }]
+}
