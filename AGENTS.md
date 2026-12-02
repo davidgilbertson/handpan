@@ -1,8 +1,9 @@
 ---
 cockpit:
   hidden: false
-  command: npm run dev
+  primaryAction: npm run dev
   port: 8099
-  productionMode: false
-  instantRelease: false
+  productionMode: true
+  instantRelease: true
+  protocol: https
 ---
