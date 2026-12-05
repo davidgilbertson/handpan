@@ -1,0 +1,2 @@
+# You don't need to add things that are already ignored by git, such as node_modules or build output.
+/package-lock.json

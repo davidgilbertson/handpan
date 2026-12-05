@@ -1,8 +1,13 @@
-import { NOTES } from './notes.js';
+import { NOTES } from "./notes.js";
 
 export function cells() {
   return NOTES.map((site) => {
-    let polygon = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    let polygon = [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ];
     for (const other of NOTES) {
       if (other === site) continue;
       const nx = other.x - site.x;
@@ -15,7 +20,7 @@ export function cells() {
         const da = a[0] * nx + a[1] * ny - limit;
         const db = b[0] * nx + b[1] * ny - limit;
         if (da <= 0) clipped.push(a);
-        if ((da <= 0) !== (db <= 0)) {
+        if (da <= 0 !== db <= 0) {
           const t = da / (da - db);
           clipped.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
         }
@@ -29,8 +34,8 @@ export function cells() {
 // The same smooth warp is applied to shared edges, so organic cells still tessellate.
 export function warp(x, y) {
   return [
-    x + .035 * Math.sin(Math.PI * x) * Math.sin(2 * Math.PI * y),
-    y + .028 * Math.sin(Math.PI * y) * Math.sin(2 * Math.PI * x),
+    x + 0.035 * Math.sin(Math.PI * x) * Math.sin(2 * Math.PI * y),
+    y + 0.028 * Math.sin(Math.PI * y) * Math.sin(2 * Math.PI * x),
   ];
 }
 

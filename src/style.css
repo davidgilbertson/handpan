@@ -1,5 +1,5 @@
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f1eddf;
   background: #0f1e22;
   color-scheme: dark;
@@ -7,55 +7,244 @@
   --viewport-height: 100dvh;
 }
 /* Without this border, iPad standalone reports visualViewport.height 20px short (1004, not 1024). */
-html { border-top: 1px solid transparent; }
-body { margin: 0; height: var(--viewport-height); overflow: hidden; display: flex; flex-direction: column; }
-button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-button:focus-visible { outline: 2px solid #fff6cb; outline-offset: -4px; }
-#instrument.preparing { filter: blur(14px); }
-#instrument { transition: filter .7s ease-out; flex: 1; min-height: 0; position: relative; isolation: isolate; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-#surface, #notes { position: absolute; inset: 0; width: 100%; height: 100%; }
-#surface { pointer-events: none; }
-.edge { fill: none; stroke: #0f1e22; stroke-opacity: .48; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.flash { fill: #f6e7b9; opacity: 0; }
-.note { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; padding: 0; border: 0; touch-action: none; }
-.note-label { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 8px; pointer-events: none; opacity: .8; }
-.pitch { font-size: clamp(1.65rem, 1rem + 2.1vmin, 2.9rem); font-weight: 350; letter-spacing: -.045em; text-shadow: 0 1px 7px #0f1e2222; }
-.octave { font-size: .43em; margin-left: .2em; opacity: .65; font-weight: 450; }
-.note-detail { font-size: .8rem; letter-spacing: .17em; opacity: .65; }
-.note[data-note="0"] .pitch { font-size: clamp(2.8rem, 1rem + 4vmin, 4.5rem); }
-.note:focus-visible { outline: none; background: #f6e7b925; }
-#update-banner { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50%; margin: 0; padding: 8px 16px; border-radius: 999px; background: #e1cfaa; color: #243c3d; font-size: .85rem; font-weight: 600; z-index: 10; pointer-events: none; }
-#update-banner[hidden] { display: none; }
-#settings-button { position: fixed; top: 0; right: 0; z-index: 5; padding: 8px; border: 0; background: none; opacity: .22; line-height: 0; transition: opacity .7s ease-out; }
+html {
+  border-top: 1px solid transparent;
+}
+body {
+  margin: 0;
+  height: var(--viewport-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid #fff6cb;
+  outline-offset: -4px;
+}
+#instrument.preparing {
+  filter: blur(14px);
+}
+#instrument {
+  transition: filter 0.7s ease-out;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#surface,
+#notes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#surface {
+  pointer-events: none;
+}
+.edge {
+  fill: none;
+  stroke: #0f1e22;
+  stroke-opacity: 0.48;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.flash {
+  fill: #f6e7b9;
+  opacity: 0;
+}
+.note {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  touch-action: none;
+}
+.note-label {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+.pitch {
+  font-size: clamp(1.65rem, 1rem + 2.1vmin, 2.9rem);
+  font-weight: 350;
+  letter-spacing: -0.045em;
+  text-shadow: 0 1px 7px #0f1e2222;
+}
+.octave {
+  font-size: 0.43em;
+  margin-left: 0.2em;
+  opacity: 0.65;
+  font-weight: 450;
+}
+.note-detail {
+  font-size: 0.8rem;
+  letter-spacing: 0.17em;
+  opacity: 0.65;
+}
+.note[data-note="0"] .pitch {
+  font-size: clamp(2.8rem, 1rem + 4vmin, 4.5rem);
+}
+.note:focus-visible {
+  outline: none;
+  background: #f6e7b925;
+}
+#update-banner {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50%;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #e1cfaa;
+  color: #243c3d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 10;
+  pointer-events: none;
+}
+#update-banner[hidden] {
+  display: none;
+}
+#settings-button {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  padding: 8px;
+  border: 0;
+  background: none;
+  opacity: 0.22;
+  line-height: 0;
+  transition: opacity 0.7s ease-out;
+}
 /* The gear sits outside the blurred instrument, so hide it until the tones are ready. */
-#instrument.preparing ~ #settings-button { opacity: 0; pointer-events: none; }
-#settings-button:hover { opacity: .5; }
-#settings-button svg { width: 20px; height: 20px; }
-#settings { width: min(380px, calc(100vw - 32px)); padding: 0; border: 1px solid #f1eddf22; border-radius: 14px; background: #16292d; color: inherit; }
-#settings::backdrop { background: #0009; }
-#settings form { padding: 16px 20px 22px; display: grid; gap: 18px; }
-#settings header { display: flex; justify-content: space-between; align-items: center; }
-#settings h2 { margin: 0; font-size: 1.05rem; font-weight: 550; }
-#settings header button { border: 0; background: none; padding: 6px; opacity: .6; }
-#settings fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 10px; }
-#settings legend { padding: 0; margin-bottom: 10px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; white-space: nowrap; }
-#settings .option { display: flex; gap: 10px; align-items: baseline; }
-#settings .option small { display: block; margin-top: 2px; font-size: .8rem; opacity: .6; }
-#settings input { accent-color: #e1cfaa; }
-#settings .gain { display: flex; gap: 12px; align-items: center; }
-#settings .gain input { flex: 1; }
-#settings .gain output { min-width: 1.5em; text-align: right; font-variant-numeric: tabular-nums; }
+#instrument.preparing ~ #settings-button {
+  opacity: 0;
+  pointer-events: none;
+}
+#settings-button:hover {
+  opacity: 0.5;
+}
+#settings-button svg {
+  width: 20px;
+  height: 20px;
+}
+#settings {
+  width: min(380px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid #f1eddf22;
+  border-radius: 14px;
+  background: #16292d;
+  color: inherit;
+}
+#settings::backdrop {
+  background: #0009;
+}
+#settings form {
+  padding: 16px 20px 22px;
+  display: grid;
+  gap: 18px;
+}
+#settings header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#settings h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 550;
+}
+#settings header button {
+  border: 0;
+  background: none;
+  padding: 6px;
+  opacity: 0.6;
+}
+#settings fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 10px;
+}
+#settings legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+#settings .option {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+#settings .option small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+#settings input {
+  accent-color: #e1cfaa;
+}
+#settings .gain {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#settings .gain input {
+  flex: 1;
+}
+#settings .gain output {
+  min-width: 1.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 550px) {
-  .note-label { gap: 4px; }
+  .note-label {
+    gap: 4px;
+  }
 }
 /* Touch devices need no focus rings. iPad Safari otherwise rings the dialog's close button, which showModal focuses. */
 @media (pointer: coarse) {
-  :focus-visible { outline: none; }
+  :focus-visible {
+    outline: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flash { visibility: hidden; }
+  .flash {
+    visibility: hidden;
+  }
 }
 @media (forced-colors: active) {
-  .edge { stroke: CanvasText; }
-  .note:focus-visible { outline: 3px solid Highlight; }
+  .edge {
+    stroke: CanvasText;
+  }
+  .note:focus-visible {
+    outline: 3px solid Highlight;
+  }
 }

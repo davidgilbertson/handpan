@@ -1,43 +1,53 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="theme-color" content="#0f1e22"/>
-  <link rel="icon" type="image/svg+xml" href="/icon.svg"/>
-  <link rel="apple-touch-icon" href="/icon-180.png"/>
-  <title>Handpan</title>
-  <script>
-    // 100dvh is unreliable: on Android standalone it can be wrong after the service-worker update reload.
-    // visualViewport.height is correct once its resize event fires. Recipe from ../full_height.
-    function setViewportHeight() {
-      document.documentElement.style.setProperty('--viewport-height', `${window.visualViewport.height}px`);
-    }
-    setViewportHeight();
-    window.visualViewport.addEventListener('resize', setViewportHeight);
-  </script>
-</head>
-<body>
-<p id="update-banner" role="status" hidden>Updating…</p>
-<main id="instrument" class="preparing" aria-label="D Kurd handpan">
-  <svg id="surface" aria-hidden="true" preserveAspectRatio="none"></svg>
-  <div id="notes"></div>
-</main>
-<button id="settings-button" aria-label="Settings">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-    <!-- The dashed ring draws eight teeth. -->
-    <circle cx="12" cy="12" r="8" stroke-width="3.5" stroke-dasharray="3.1416"/>
-    <circle cx="12" cy="12" r="6" stroke-width="2"/>
-    <circle cx="12" cy="12" r="2.2" stroke-width="1.6"/>
-  </svg>
-</button>
-<dialog id="settings">
-  <form method="dialog">
-    <header><h2>Settings</h2><button aria-label="Close">✕</button></header>
-    <fieldset id="loudness-profiles"><legend>Loudness profile</legend></fieldset>
-    <label class="gain">Gain <input id="gain" type="range" min="0" max="10" step="1"/><output id="gain-value"></output></label>
-  </form>
-</dialog>
-<script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f1e22" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <title>Handpan</title>
+    <script>
+      // 100dvh is unreliable: on Android standalone it can be wrong after the service-worker update reload.
+      // visualViewport.height is correct once its resize event fires. Recipe from ../full_height.
+      function setViewportHeight() {
+        document.documentElement.style.setProperty(
+          "--viewport-height",
+          `${window.visualViewport.height}px`,
+        );
+      }
+      setViewportHeight();
+      window.visualViewport.addEventListener("resize", setViewportHeight);
+    </script>
+  </head>
+  <body>
+    <p id="update-banner" role="status" hidden>Updating…</p>
+    <main id="instrument" class="preparing" aria-label="D Kurd handpan">
+      <svg id="surface" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <div id="notes"></div>
+    </main>
+    <button id="settings-button" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <!-- The dashed ring draws eight teeth. -->
+        <circle cx="12" cy="12" r="8" stroke-width="3.5" stroke-dasharray="3.1416" />
+        <circle cx="12" cy="12" r="6" stroke-width="2" />
+        <circle cx="12" cy="12" r="2.2" stroke-width="1.6" />
+      </svg>
+    </button>
+    <dialog id="settings">
+      <form method="dialog">
+        <header>
+          <h2>Settings</h2>
+          <button aria-label="Close">✕</button>
+        </header>
+        <fieldset id="loudness-profiles"><legend>Loudness profile</legend></fieldset>
+        <label class="gain"
+          >Gain <input id="gain" type="range" min="0" max="10" step="1" /><output
+            id="gain-value"
+          ></output
+        ></label>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
